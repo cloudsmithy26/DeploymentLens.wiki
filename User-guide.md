@@ -4,8 +4,9 @@
 
 ## Recent deployments dashboard
 
-![Recent deployments dashboard](images/dashboard.png)
-<img alt="dashboard" src="https://github.com/user-attachments/assets/fc6fa019-31c4-4163-863c-f41add4a97f5" />
+![Recent deployments dashboard]
+<img alt="image" src="https://github.com/user-attachments/assets/38b067c7-2abb-49af-8ecd-5718959a1935" />
+
 
 Open the **DeploymentLens** tab. The table shows your most recent deployments:
 
@@ -27,7 +28,7 @@ Id and you want details.
 
 Click any deployment to open three tabs:
 
-![Component failures drill-down](images/drilldown.png)
+![Component failures drill-down]
 <img alt="drilldown" src="https://github.com/user-attachments/assets/fafcfaab-d3e6-434c-bbfe-a357d8288e30" />
 
 - **Successes** — every component deployed, with metadata type, API name,
@@ -38,13 +39,13 @@ Click any deployment to open three tabs:
 - **Apex Tests** — every test method that ran, with outcome, runtime, and for
   failures the message and stack trace. Failures sort first.
 
-![Apex test results](images/apex-tests.png)
+![Apex test results]
 <img alt="apex-tests" src="https://github.com/user-attachments/assets/6586f098-bbe4-4cb9-9418-580644c9fe38" />
 **Back to deployments** returns to the dashboard.
 
 ## Setup Assistant
 
-![Setup Assistant](images/setup-assistant.png)
+![Setup Assistant]
 <img alt="setup-assistant" src="https://github.com/user-attachments/assets/314b86b1-2ca6-4e00-8388-4ffdff437abd" />
 Admins use the **DeploymentLens Setup** tab for the one-time org
 configuration — see [Configuration](Configuration).
