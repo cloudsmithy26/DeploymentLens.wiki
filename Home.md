@@ -1,1 +1,31 @@
-Welcome to the DeploymentLens wiki!
+# DeploymentLens
+
+See inside your Salesforce deployments — component-level successes, failures,
+and Apex test results, natively in the org UI.
+
+The native Deployment Status page tells you *that* a deployment ran.
+DeploymentLens shows you *what* it did: every component, every test class,
+every failure message, without leaving Salesforce.
+
+## Get started
+
+1. **[Installation](Installation)** — install the package and assign access (5 min)
+2. **[Configuration](Configuration)** — one-time credential setup per org (10 min)
+3. **[User Guide](User-Guide)** — using the dashboard and drill-down
+
+## Reference
+
+- **[Troubleshooting](Troubleshooting)** — every known error, its cause, and fix
+- **[Architecture](Architecture)** — how it works under the hood
+- **[FAQ](FAQ)** — common questions
+- **[Release Notes](https://github.com/OWNER/REPO/releases)** — versions and changes
+
+## At a glance
+
+| | |
+|---|---|
+| Package type | Unlocked (Salesforce 2GP) |
+| API version | 67.0 (Summer '26) |
+| UI | Lightning Web Components |
+| Auth | Named Credential, OAuth Client Credentials Flow — no session Ids |
+| License | Open source — contributions welcome via [DEVELOPMENT.md](https://github.com/OWNER/REPO/blob/main/DEVELOPMENT.md) |
