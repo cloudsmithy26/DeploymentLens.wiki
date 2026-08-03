@@ -46,7 +46,8 @@ Click any deployment to open three tabs:
 ## Setup Assistant
 
 [Setup Assistant]
-<img alt="setup-assistant" src="https://github.com/user-attachments/assets/314b86b1-2ca6-4e00-8388-4ffdff437abd" />
+<img alt="image" src="https://github.com/user-attachments/assets/45a3020b-1523-43d6-9f96-d1d4a822a6ea" />
+
 Admins use the **DeploymentLens Setup** tab for the one-time org
 configuration — see [Configuration](Configuration).
 
