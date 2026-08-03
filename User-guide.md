@@ -1,6 +1,11 @@
 # User guide
 
 > Images on this page are illustrative mockups of the UI with sample data.
+<img width="2000" height="960" alt="dashboard" src="https://github.com/user-attachments/assets/fc6fa019-31c4-4163-863c-f41add4a97f5" />
+<img width="2000" height="840" alt="setup-assistant" src="https://github.com/user-attachments/assets/314b86b1-2ca6-4e00-8388-4ffdff437abd" />
+<img width="2000" height="800" alt="apex-tests" src="https://github.com/user-attachments/assets/6586f098-bbe4-4cb9-9418-580644c9fe38" />
+<img width="2000" height="880" alt="drilldown" src="https://github.com/user-attachments/assets/fafcfaab-d3e6-434c-bbfe-a357d8288e30" />
+
 
 ## Recent deployments dashboard
 
