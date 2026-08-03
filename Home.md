@@ -28,4 +28,4 @@ every failure message, without leaving Salesforce.
 | API version | 67.0 (Summer '26) |
 | UI | Lightning Web Components |
 | Auth | Named Credential, OAuth Client Credentials Flow — no session Ids |
-| License | Open source — contributions welcome via [DEVELOPMENT.md](https://github.com/OWNER/REPO/blob/main/DEVELOPMENT.md) |
+| License | Open source — contributions welcome via [DEVELOPMENT.md](https://github.com/cloudsmithy26/DeploymentLens/blob/main/DEVELOPMENT.md) |
