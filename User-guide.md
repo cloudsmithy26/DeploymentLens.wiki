@@ -1,6 +1,10 @@
 # User guide
 
+> Images on this page are illustrative mockups of the UI with sample data.
+
 ## Recent deployments dashboard
+
+![Recent deployments dashboard](images/dashboard.png)
 
 Open the **DeploymentLens** tab. The table shows your most recent deployments:
 
@@ -22,6 +26,8 @@ Id and you want details.
 
 Click any deployment to open three tabs:
 
+![Component failures drill-down](images/drilldown.png)
+
 - **Successes** — every component deployed, with metadata type, API name,
   file, and action (Created / Changed / Deleted / No change). Filter by name
   or type with the search box.
@@ -30,7 +36,16 @@ Click any deployment to open three tabs:
 - **Apex Tests** — every test method that ran, with outcome, runtime, and for
   failures the message and stack trace. Failures sort first.
 
+![Apex test results](images/apex-tests.png)
+
 **Back to deployments** returns to the dashboard.
+
+## Setup Assistant
+
+![Setup Assistant](images/setup-assistant.png)
+
+Admins use the **DeploymentLens Setup** tab for the one-time org
+configuration — see [Configuration](Configuration).
 
 ## Adding to Home pages and apps
 
