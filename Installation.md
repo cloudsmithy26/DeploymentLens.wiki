@@ -21,7 +21,7 @@ via the permission set.
 CLI alternative:
 
 ```bash
-sf package install -p <PACKAGE_VERSION_ID> -o TargetOrg -w 10
+sf package install -p 04tbm000000aXzxAAE -o TargetOrg -w 10
 ```
 
 ## Assign access
