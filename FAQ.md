@@ -3,12 +3,14 @@
 **Why do I have to create the External Client App myself?**
 Salesforce prohibits packages from shipping OAuth consumer secrets — every org
 must own its credentials. DeploymentLens packages everything it legally can
-(External Credential, Named Credential, principal access) and computes the
-rest in the Setup Assistant.
+(External Credential, Named Credential, principal access), and the Setup
+Assistant fills in the org URL, token endpoint, key and secret for you when
+you click Connect.
 
 **Does it work in scratch orgs and sandboxes?**
-Yes — same setup, different org URL. The Setup Assistant computes the correct
-URL for whatever org it runs in, so the format differences are handled.
+Yes — same setup, different org URL. Connect uses the My Domain URL of
+whatever org it runs in, so the format differences are handled. After a
+sandbox refresh, click Connect again.
 
 **Why is history limited to ~30 days?**
 The dashboard reads the Salesforce Tooling API `DeployRequest` object, which
@@ -23,8 +25,9 @@ record — DeploymentLens shows them all regardless of source.
 No — it's deliberately read-only. Visibility, not deployment execution.
 
 **What does it cost in API calls?**
-One call per dashboard load/refresh, plus one per drill-down. There is no
-background polling.
+One call per dashboard load/refresh, plus one per drill-down. A call that
+hits a stale-token 401 is retried, which can add up to three more. There is
+no background polling.
 
 **Who should get the permission set?**
 Release managers, developers, and admins. Component names and test failures
@@ -33,4 +36,5 @@ reveal org internals, so treat it as a technical-audience tool.
 **Is it AppExchange-ready?**
 The code follows security-review requirements (no session Ids, permission
 gating, input validation, `with sharing`). Listing it requires converting to
-a managed package with a registered namespace — see DEVELOPMENT.md.
+a managed package with a registered namespace — see
+[DEVELOPMENT.md](https://github.com/cloudsmithy26/DeploymentLens/blob/main/DEVELOPMENT.md).

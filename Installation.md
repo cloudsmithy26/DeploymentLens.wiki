@@ -3,7 +3,8 @@
 ## Requirements
 
 - Salesforce org on API v67.0+ (Summer '26 or later), Lightning Experience
-- Admin access for installation and the one-time credential setup
+- System Administrator access for installation and the one-time setup (Connect
+  edits the packaged credentials)
 
 ## Install the package
 
@@ -11,17 +12,23 @@ Log into the target org, then open the install URL:
 
 | Org type | Install URL |
 |---|---|
-| Production / Developer Edition | https://login.salesforce.com/packaging/installPackage.apexp?p0=04tbm000000aXzxAAE|
-| Sandbox | https://test.salesforce.com/packaging/installPackage.apexp?p0=04tbm000000aXzxAAE |
+| Production / Developer Edition | https://login.salesforce.com/packaging/installPackage.apexp?p0=04tbm0000017n0DAAQ |
+| Sandbox | https://test.salesforce.com/packaging/installPackage.apexp?p0=04tbm0000017n0DAAQ |
 
-Get the current `04t…` version Id from the [Releases page](https://github.com/OWNER/REPO/releases).
+> **Upgrading from 0.1.x?** Version 1.0.0 is a new package, so it can't
+> upgrade the earlier DeploymentLens package in place. Uninstall the old one
+> first (Setup → Installed Packages → DeploymentLens → Uninstall), then install
+> 1.0.0 and run the Setup Assistant again. You can keep your External Client
+> App: paste its key and secret and click **Connect**.
+
+These links install version 1.0.0. Get the latest `04t…` version Id from the [Releases page](https://github.com/cloudsmithy26/DeploymentLens/releases).
 Choose **Install for Admins Only** (recommended) — access is granted per-user
 via the permission set.
 
 CLI alternative:
 
 ```bash
-sf package install -p 04tbm000000aXzxAAE -o TargetOrg -w 10
+sf package install -p 04tbm0000017n0DAAQ -o TargetOrg -w 10
 ```
 
 ## Assign access

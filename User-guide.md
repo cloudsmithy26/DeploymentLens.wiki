@@ -4,9 +4,7 @@
 
 ## Recent deployments dashboard
 
-[Recent deployments dashboard]
-<img alt="image" src="https://github.com/user-attachments/assets/38b067c7-2abb-49af-8ecd-5718959a1935" />
-
+<img alt="Recent deployments dashboard" src="https://github.com/user-attachments/assets/38b067c7-2abb-49af-8ecd-5718959a1935" />
 
 Open the **DeploymentLens** tab. The table shows your most recent deployments:
 
@@ -28,40 +26,44 @@ Id and you want details.
 
 Click any deployment to open three tabs:
 
-[Component failures drill-down]
-<img alt="drilldown" src="https://github.com/user-attachments/assets/fafcfaab-d3e6-434c-bbfe-a357d8288e30" />
+<img alt="Component failures drill-down" src="https://github.com/user-attachments/assets/fafcfaab-d3e6-434c-bbfe-a357d8288e30" />
 
 - **Successes** — every component deployed, with metadata type, API name,
   file, and action (Created / Changed / Deleted / No change). Filter by name
-  or type with the search box.
+  or type with the search box, and click the Type, Name, File or Action
+  header to sort (click again to reverse). The deployment's `package.xml`
+  manifest is not listed, since it isn't a component.
 - **Failures** — failed components with problem type and the full error
   message.
 - **Apex Tests** — every test method that ran, with outcome, runtime, and for
   failures the message and stack trace. Failures sort first.
 
-![Apex test results]
-<img alt="apex-tests" src="https://github.com/user-attachments/assets/6586f098-bbe4-4cb9-9418-580644c9fe38" />
+<img alt="Apex test results" src="https://github.com/user-attachments/assets/6586f098-bbe4-4cb9-9418-580644c9fe38" />
+
 **Back to deployments** returns to the dashboard.
 
 ## Setup Assistant
 
-[Setup Assistant]
-<img alt="image" src="https://github.com/user-attachments/assets/45a3020b-1523-43d6-9f96-d1d4a822a6ea" />
+<img alt="Setup Assistant" src="https://github.com/user-attachments/assets/45a3020b-1523-43d6-9f96-d1d4a822a6ea" />
 
 Admins use the **DeploymentLens Setup** tab for the one-time org
-configuration — see [Configuration](Configuration).
+configuration: create one External Client App, paste its key and secret, and
+click **Connect**. The checklist shows which parts are done, and **Test
+connection** re-checks the connection at any time — see
+[Configuration](Configuration).
 
 ## Adding to Home pages and apps
 
-Both the dashboard and the Setup Assistant are exposed to Lightning App
-Builder — drag **DeploymentLens** onto any Home page or App page. The
-"Default number of deployments" property (5/10/20) is configurable per
-placement.
+Drag **DeploymentLens** onto any Home page or App page in Lightning App
+Builder. The "Default number of deployments" property (5/10/20) is
+configurable per placement. The **DeploymentLens Setup** component can be
+added to App pages.
 
 ## Good to know
 
 - History covers roughly the last 30 days (a Salesforce platform retention
   limit) — DeploymentLens is an operational view, not a permanent audit trail.
-- Each refresh consumes one API call against org allocations.
+- Each refresh consumes one API call against org allocations (more if a
+  stale-token 401 is retried).
 - Access requires the **DeploymentLens User** permission set; users without it
   see a clear permission message rather than data.

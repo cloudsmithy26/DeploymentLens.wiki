@@ -10,15 +10,15 @@ every failure message, without leaving Salesforce.
 ## Get started
 
 1. **[Installation](Installation)** — install the package and assign access (5 min)
-2. **[Configuration](Configuration)** — one-time credential setup per org (10 min)
-3. **[User Guide](User-Guide)** — using the dashboard and drill-down
+2. **[Configuration](Configuration)** — create one External Client App and click Connect (5 min)
+3. **[User Guide](User-guide)** — using the dashboard and drill-down
 
 ## Reference
 
 - **[Troubleshooting](Troubleshooting)** — every known error, its cause, and fix
 - **[Architecture](Architecture)** — how it works under the hood
 - **[FAQ](FAQ)** — common questions
-- **[Release Notes](https://github.com/OWNER/REPO/releases)** — versions and changes
+- **[Release Notes](https://github.com/cloudsmithy26/DeploymentLens/releases)** — versions and changes
 
 ## At a glance
 

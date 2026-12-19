@@ -1,63 +1,64 @@
 # Configuration
 
-One-time setup per org, about 10 minutes. The package ships the External
-Credential and Named Credential; Salesforce never allows packages to include
-OAuth secrets or org URLs, so those are configured here.
+One-time setup per org, about 5 minutes, as a System Administrator. The
+package ships the External Credential and Named Credential; Salesforce never
+allows packages to include OAuth secrets or org URLs, so the Setup Assistant
+fills those in for you.
 
-**Open App Launcher → DeploymentLens Setup first.** The Setup Assistant shows
-your org's exact values with copy buttons and a Test connection button — use
-it alongside this page.
+| Comes with the package | You create |
+|---|---|
+| Named Credential **DeploymentLens Self** | One External Client App |
+| External Credential **DeploymentLens Self EC** (OAuth, Client Credentials) | |
+| Principal access in the DeploymentLens User permission set | |
+| **DeploymentLens Setup** tab that fills in the URLs, key and secret | |
 
-## Step 1 — Create an External Client App
+**Open App Launcher → DeploymentLens Setup first.** It shows a checklist, the
+Callback URL with a copy button, and the Connect button.
 
-Setup → **External Client App Manager** → **New**:
+## Step 1 — Create the External Client App
 
-1. External Client App Name: **DeploymentLens**. Contact Email: your email.
+Setup → **External Client App Manager** → **New External Client App**:
+
+1. Name: **DeploymentLens**. Contact Email: your email. Distribution State: **Local**.
 2. Expand **API (Enable OAuth Settings)** → check **Enable OAuth**.
 3. **Callback URL**: paste the value from the Setup Assistant (required field, unused by this flow).
 4. **OAuth Scopes**: add **Manage user data via APIs (api)**.
-5. **Flow Enablement**: check **Client Credentials Flow**.
-6. Keep everything else default → **Create**.
+5. **Flow Enablement**: check **Enable Client Credentials Flow** → **Create**.
 
 Then the policies — a separate tab, and the most-missed step:
 
-7. Open the app → **Policies** tab → **Edit**.
-8. Under **OAuth Flows and External Client App Enhancements**: check
-   **Enable Client Credentials Flow** and set **Run As** to an admin user. Save.
-9. Open **Consumer Key and Secret** and copy both values.
+6. **Policies** tab → **Edit** → OAuth Policies: check **Enable Client
+   Credentials Flow** and set **Run As** to an admin user. Save.
+7. **Settings** tab → OAuth Settings → **Consumer Key and Secret**: copy both values.
 
-> New OAuth apps take 5–10 minutes to propagate. Testing sooner throws
-> `invalid_client_id` even when everything is correct.
+## Step 2 — Connect
 
-## Step 2 — Point the External Credential at this org
+In the Setup Assistant, paste the **Consumer Key** and **Consumer Secret** and
+click **Connect**. The page then:
 
-Setup → Named Credentials → **External Credentials** tab →
-**DeploymentLens Self EC** → **Edit**:
+1. Points **DeploymentLens Self** at this org's My Domain URL (always
+   `…my.salesforce.com`, never the `.lightning.force.com` UI domain).
+2. Sets the **DeploymentLens Self EC** token endpoint to
+   `https://<your-my-domain>/services/oauth2/token`.
+3. Saves the key and secret on the **Admin** principal (Salesforce stores the
+   secret encrypted).
+4. Tests a Tooling API query.
 
-1. Set the token endpoint to the Setup Assistant's value:
-   `https://<your-org-domain>/services/oauth2/token`
-2. Edit the **Admin** principal → paste the consumer key (Client Id) and
-   consumer secret (Client Secret) from Step 1 → Save.
+Each step shows a green or red result with a fix, and the checklist turns
+green as each part is done. A green **Connection** result means you are done —
+open the **DeploymentLens** tab.
 
-## Step 3 — Point the Named Credential at this org
+> New External Client Apps take 2–10 minutes to become active. If the test
+> reports `invalid_client_id`, wait and click **Test connection** again — no
+> need to paste the key again.
 
-Setup → Named Credentials → **DeploymentLens Self** → **Edit**:
+Connect is safe to run again: steps that are already done are skipped. Leave
+the key and secret blank to keep the saved ones.
 
-1. Set **URL** to the org URL shown in the Setup Assistant.
+## After a sandbox refresh
 
-> Never copy the URL from the browser address bar — that's the
-> `.lightning.force.com` UI domain, which redirects API calls. The correct
-> host always ends in `.my.salesforce.com`:
+The org URL changes, so open the Setup Assistant and click **Connect** again.
+If the test then fails with a key error, paste the key and secret from the
+sandbox's External Client App.
 
-| Org type | URL pattern |
-|---|---|
-| Production | `acme.my.salesforce.com` |
-| Developer Edition | `acme-dev-ed.develop.my.salesforce.com` |
-| Scratch org | `random-words-1234.scratch.my.salesforce.com` |
-| Sandbox | `acme--uat.sandbox.my.salesforce.com` |
-
-## Step 4 — Test
-
-Click **Test connection** in the Setup Assistant. On Success, open the
-**DeploymentLens** tab. On failure, the result includes a diagnosis — see
-**[Troubleshooting](Troubleshooting)**.
+On failure, see **[Troubleshooting](Troubleshooting)**.
